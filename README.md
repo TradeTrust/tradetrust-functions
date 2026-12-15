@@ -23,7 +23,7 @@ The following API endpoints are references on how you would implement such micro
 2. Merging deploys the development environment.
 3. To release, open a pull request from `develop` into `master`. Merging deploys production.
 
-Each environment is its own Netlify site with its own environment variables, S3 bucket and secrets. The code is the same on both: nothing in `netlify.toml` can tell them apart at runtime, because Netlify does not pass `netlify.toml` variables to functions. Set the variables listed in [.env.sample](.env.sample) on each site, with the `Functions` scope.
+Each environment is its own Netlify site with its own S3 bucket, secrets and provider keys (Infura and Stability). Never copy a production value into development. The code is the same on both: nothing in `netlify.toml` can tell them apart at runtime, because Netlify does not pass `netlify.toml` variables to functions. Set the variables listed in [.env.sample](.env.sample) on each site, with the `Functions` scope.
 
 ---
 
