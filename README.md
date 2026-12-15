@@ -12,6 +12,21 @@ The following API endpoints are references on how you would implement such micro
 
 ---
 
+## Environments and release flow
+
+| Branch    | Environment | Base URL                                 |
+| --------- | ----------- | ---------------------------------------- |
+| `master`  | Production  | https://tradetrust-functions.netlify.app |
+| `develop` | Development | https://functions.dev.tradetrust.io      |
+
+1. Branch from `develop` and open a pull request into `develop`.
+2. Merging deploys the development environment.
+3. To release, open a pull request from `develop` into `master`. Merging deploys production.
+
+Each environment is its own Netlify site with its own environment variables, S3 bucket and secrets. The code is the same on both: nothing in `netlify.toml` can tell them apart at runtime, because Netlify does not pass `netlify.toml` variables to functions. Set the variables listed in [.env.sample](.env.sample) on each site, with the `Functions` scope.
+
+---
+
 ### Document storage
 
 Endpoint: https://tradetrust-functions.netlify.app/.netlify/functions/storage
